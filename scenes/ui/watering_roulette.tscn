@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://c6lrcrny5qda0"]
+
+[ext_resource type="Texture2D" uid="uid://d8eco8p7s8dr" path="res://assets/art/Regadera+Plantas/rejilla_regadera.png" id="1_cje60"]
+[ext_resource type="Script" uid="uid://cvcop35ndmhwn" path="res://scripts/WateringRoulette.gd" id="1_ruwe8"]
+[ext_resource type="Texture2D" uid="uid://bs6v0gw7v7wwb" path="res://assets/art/Regadera+Plantas/tapa_regadera.png" id="2_7uvfi"]
+[ext_resource type="Texture2D" uid="uid://dxcis5k43k0q5" path="res://assets/art/Regadera+Plantas/planta_1muerta.png" id="3_7uvfi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4yqf"]
+bg_color = Color(0.26666668, 0.6, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlk3g"]
+bg_color = Color(1, 0.13333334, 0.13333334, 1)
+
+[node name="WateringRoulette" type="CanvasLayer" unique_id=983035920]
+script = ExtResource("1_ruwe8")
+
+[node name="Control" type="Control" parent="." unique_id=1682538006]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=2127950297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="Panel" type="Panel" parent="Control" unique_id=2000525590]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -120.0
+offset_right = 230.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rejilla" type="TextureRect" parent="Control/Panel" unique_id=1300713930]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 39.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(39, 39)
+texture = ExtResource("1_cje60")
+
+[node name="Tapa" type="TextureRect" parent="Control/Panel" unique_id=1461516407]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 39.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(39, 39)
+texture = ExtResource("2_7uvfi")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1327891967]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 22.0
+offset_right = 65.0
+offset_bottom = 62.0
+theme_override_constants/separation = 0
+
+[node name="NormalWaterBar" type="ProgressBar" parent="Control/HBoxContainer" unique_id=162736512]
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_x4yqf")
+max_value = 10.0
+
+[node name="OverflowWaterBar" type="ProgressBar" parent="Control/HBoxContainer" unique_id=242150482]
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_nlk3g")
+max_value = 5.0
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=845226530]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 180.0
+offset_right = 170.0
+offset_bottom = 228.0
+scale = Vector2(2, 2)
+texture = ExtResource("3_7uvfi")
+
+[node name="Button" type="Button" parent="Control" unique_id=1823602403]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 164.0
+offset_right = 536.0
+offset_bottom = 195.0
+text = "GIRAR / PARAR"
