@@ -5,8 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://bs6v0gw7v7wwb" path="res://assets/art/Regadera+Plantas/tapa_regadera.png" id="2_7uvfi"]
 [ext_resource type="Texture2D" uid="uid://dxcis5k43k0q5" path="res://assets/art/Regadera+Plantas/planta_1muerta.png" id="3_7uvfi"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ruwe8"]
+bg_color = Color(0.15, 0.072000004, 0.15, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4yqf"]
 bg_color = Color(0.26666668, 0.6, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6223"]
+bg_color = Color(0.14901961, 0.07058824, 0.14901961, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlk3g"]
 bg_color = Color(1, 0.13333334, 0.13333334, 1)
@@ -81,21 +87,27 @@ texture = ExtResource("2_7uvfi")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1327891967]
 layout_mode = 0
-offset_left = 25.0
-offset_top = 22.0
-offset_right = 65.0
-offset_bottom = 62.0
+offset_left = 97.0
+offset_top = 148.0
+offset_right = 237.0
+offset_bottom = 188.0
 theme_override_constants/separation = 0
 
 [node name="NormalWaterBar" type="ProgressBar" parent="Control/HBoxContainer" unique_id=162736512]
+custom_minimum_size = Vector2(100, 14)
 layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ruwe8")
 theme_override_styles/fill = SubResource("StyleBoxFlat_x4yqf")
 max_value = 10.0
+show_percentage = false
 
 [node name="OverflowWaterBar" type="ProgressBar" parent="Control/HBoxContainer" unique_id=242150482]
+custom_minimum_size = Vector2(40, 14)
 layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_v6223")
 theme_override_styles/fill = SubResource("StyleBoxFlat_nlk3g")
 max_value = 5.0
+show_percentage = false
 
 [node name="TextureRect" type="TextureRect" parent="Control" unique_id=845226530]
 layout_mode = 0
