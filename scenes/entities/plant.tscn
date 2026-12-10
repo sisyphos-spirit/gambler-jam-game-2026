@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://rfcjdrw4staw"]
 
 [ext_resource type="Script" uid="uid://bpav21ibqmtgv" path="res://scripts/Plant.gd" id="1_abfpf"]
-[ext_resource type="Texture2D" uid="uid://c0csuqvvdts2c" path="res://assets/art/Regadera+Plantas/simbolo_planta_muerte.png" id="2_na0p7"]
+[ext_resource type="Texture2D" uid="uid://dns15nodsgeuy" path="res://assets/art/Regadera+Plantas/regadera_peque.png" id="2_na0p7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_apfog"]
 radius = 8.0
 height = 16.0
 
-[node name="Plant" type="StaticBody2D" unique_id=713701695]
+[node name="Plant" type="StaticBody2D" unique_id=713701695 groups=["Plants"]]
 script = ExtResource("1_abfpf")
+follow_speed = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=292538063]
-animation = &"idle"
+animation = &""
 offset = Vector2(0, -20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=456309460]
@@ -21,5 +22,5 @@ shape = SubResource("CapsuleShape2D_apfog")
 
 [node name="PromptIcon" type="Sprite2D" parent="." unique_id=1694472170]
 visible = false
-position = Vector2(0, -45)
+position = Vector2(0, -50)
 texture = ExtResource("2_na0p7")

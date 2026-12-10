@@ -10,6 +10,7 @@ signal watering_finished
 @onready var tapa: TextureRect = $Control/Panel/Tapa
 @onready var barra_segura: ProgressBar = $Control/HBoxContainer/NormalWaterBar
 @onready var barra_maxima: ProgressBar = $Control/HBoxContainer/OverflowWaterBar
+@onready var plant_sprite: AnimatedSprite2D = $Control/PlantSprite
 
 # Variables globales
 @export var spin_speed: float = 400
@@ -40,6 +41,9 @@ func open_for_plant(plant: Plant) -> void:
 	target_plant = plant
 	max_safe_water = target_plant.plant_data.max_safe_water
 	current_water = target_plant.current_water
+
+	plant_sprite.sprite_frames = target_plant.plant_data.sprite_frames
+	plant_sprite.play("idle")
 
 	barra_segura.max_value = max_safe_water
 	barra_segura.value = min(current_water, max_safe_water)
@@ -75,7 +79,10 @@ func aplicar_resultado() -> void:
 	if current_water > max_safe_water:
 		print("CRANKED TO 11!")
 		estado_actual = estado.FINISHED
-		await get_tree().create_timer(0.75).timeout
+		plant_sprite.play("dying")
+		await plant_sprite.animation_finished
+		plant_sprite.play("dead")
+		await get_tree().create_timer(0.6).timeout
 		visible = false
 		get_tree().paused = false
 		watering_finished.emit()

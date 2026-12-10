@@ -32,7 +32,9 @@ shape = SubResource("RectangleShape2D_x4yqf")
 [node name="Plant" parent="." unique_id=713701695 instance=ExtResource("2_luvcj")]
 position = Vector2(90, 58)
 plant_data = ExtResource("3_rs2ka")
+follow_speed = 135.0
 
 [node name="Plant2" parent="." unique_id=824880566 instance=ExtResource("2_luvcj")]
 position = Vector2(130, 58)
 plant_data = ExtResource("4_rs2ka")
+follow_speed = 135.0

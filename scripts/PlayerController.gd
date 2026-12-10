@@ -12,9 +12,16 @@ signal interact_with_plant(plant: Plant)
 var last_direction: String = "down"
 var nearby_plant: Plant = null
 
+var position_trail: Array[Vector2]
+var followers: Array[Plant]
+@export var trail_step: float = 4.0
+@export var follower_spacing: int = 6
+
 func _ready() -> void:
 	interaction_zone.body_entered.connect(_on_interaction_zone_body_entered)
 	interaction_zone.body_exited.connect(_on_interaction_zone_body_exited)
+
+	position_trail.append(global_position)
 
 
 func _physics_process(_delta: float) -> void:
@@ -24,7 +31,12 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	update_animation(direction)
 
-	if Input.is_action_just_pressed("interact") and nearby_plant != null:
+	if global_position.distance_to(position_trail[0]) > trail_step:
+		position_trail.push_front(global_position)
+		while position_trail.size() > (followers.size() + 2) * follower_spacing:
+			position_trail.pop_back()
+
+	if Input.is_action_just_pressed("interact") and nearby_plant != null and !nearby_plant.is_dead:
 		interact_with_plant.emit(nearby_plant)
 
 func update_animation(direction: Vector2) -> void:
@@ -53,3 +65,10 @@ func _on_interaction_zone_body_exited(body: Node2D) -> void:
 	if body == nearby_plant:
 		nearby_plant.change_icon_visibility(false)
 		nearby_plant = null
+
+func add_follower(plant: Plant):
+	followers.append(plant)
+	# Llamar a método de la planta
+
+func get_trail_position(slot_index: int) -> Vector2:
+	return position_trail[mini(slot_index * follower_spacing, position_trail.size() - 1)]
