@@ -1,11 +1,21 @@
 [gd_scene format=3 uid="uid://dddkfviqk0dh2"]
 
+[ext_resource type="PackedScene" uid="uid://c6lrcrny5qda0" path="res://scenes/ui/watering_roulette.tscn" id="1_3p18y"]
 [ext_resource type="PackedScene" uid="uid://cm1jvrchxwdxf" path="res://scenes/entities/player.tscn" id="1_ox6j3"]
+[ext_resource type="Script" uid="uid://cuoluu5lrbqx7" path="res://scripts/TestGardenController.gd" id="1_u0ipg"]
+[ext_resource type="PackedScene" uid="uid://rfcjdrw4staw" path="res://scenes/entities/plant.tscn" id="2_luvcj"]
+[ext_resource type="Resource" uid="uid://dy37ccygqhttr" path="res://resources/planta_1.tres" id="3_rs2ka"]
+[ext_resource type="Resource" uid="uid://cuhq4w54noqj1" path="res://resources/planta_2.tres" id="4_rs2ka"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x4yqf"]
 
 [node name="TestGarden" type="Node2D" unique_id=99878806]
 y_sort_enabled = true
+script = ExtResource("1_u0ipg")
+
+[node name="WateringRoulette" parent="." unique_id=983035920 instance=ExtResource("1_3p18y")]
+process_mode = 2
+visible = false
 
 [node name="Player" parent="." unique_id=56351030 instance=ExtResource("1_ox6j3")]
 position = Vector2(175, 182)
@@ -18,3 +28,11 @@ position = Vector2(15, 100)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=884490665]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_x4yqf")
+
+[node name="Plant" parent="." unique_id=713701695 instance=ExtResource("2_luvcj")]
+position = Vector2(90, 58)
+plant_data = ExtResource("3_rs2ka")
+
+[node name="Plant2" parent="." unique_id=824880566 instance=ExtResource("2_luvcj")]
+position = Vector2(130, 58)
+plant_data = ExtResource("4_rs2ka")

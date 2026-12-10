@@ -1,6 +1,6 @@
-extends CanvasLayer
+class_name WateringRoulette extends CanvasLayer
 
-enum estado {IDLE, SPINNING, STOPPING}
+enum estado {IDLE, SPINNING, STOPPING, FINISHED}
 
 # Eventos
 signal watering_finished
@@ -11,7 +11,7 @@ signal watering_finished
 @onready var barra_segura: ProgressBar = $Control/HBoxContainer/NormalWaterBar
 @onready var barra_maxima: ProgressBar = $Control/HBoxContainer/OverflowWaterBar
 
-# Variables generales
+# Variables globales
 @export var spin_speed: float = 400
 @export var friction: float = 250
 @export var max_safe_water: int = 10
@@ -19,6 +19,7 @@ signal watering_finished
 var estado_actual: estado = estado.IDLE
 var current_speed: float = 0
 var current_water: int = 0
+var target_plant: Plant = null
 
 # Se ejecuta al iniciarse el nodo en la escena
 func _ready() -> void:
@@ -35,6 +36,23 @@ func _process(delta: float) -> void:
 			estado_actual = estado.IDLE
 			aplicar_resultado()
 
+func open_for_plant(plant: Plant) -> void:
+	target_plant = plant
+	max_safe_water = target_plant.plant_data.max_safe_water
+	current_water = target_plant.current_water
+
+	barra_segura.max_value = max_safe_water
+	barra_segura.value = min(current_water, max_safe_water)
+	barra_maxima.value = max(0, current_water - max_safe_water)
+
+	estado_actual = estado.IDLE
+	current_speed = 0.0
+	visible = true
+	get_tree().paused = true
+
+func close() -> void:
+	target_plant = null
+
 func cambiar_estado() -> void:
 	if estado_actual == estado.IDLE:
 		estado_actual = estado.SPINNING
@@ -43,14 +61,21 @@ func cambiar_estado() -> void:
 		estado_actual = estado.STOPPING
 
 func aplicar_resultado() -> void:
+	# Calculo el agua que cae
 	var angle: float = fposmod(tapa.rotation_degrees, 360.0)
 	var sector_resultado: int = angle / 45.0
 	var resultado: int = clampi(sector_resultado, 0, 7)
 
+	# Aplico el resultado aqui y en el script de la planta
+	target_plant.water_plant(sector_water[resultado])
 	current_water += sector_water[resultado]
 	barra_segura.value = min(current_water, max_safe_water)
 	barra_maxima.value = max(0, current_water - max_safe_water)
-
-	watering_finished.emit()
+	
 	if current_water > max_safe_water:
 		print("CRANKED TO 11!")
+		estado_actual = estado.FINISHED
+		await get_tree().create_timer(0.75).timeout
+		visible = false
+		get_tree().paused = false
+		watering_finished.emit()

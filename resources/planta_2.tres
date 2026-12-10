@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlantData" format=3 uid="uid://cuhq4w54noqj1"]
+
+[ext_resource type="Texture2D" uid="uid://c0csuqvvdts2c" path="res://assets/art/Regadera+Plantas/simbolo_planta_muerte.png" id="1_0n75l"]
+[ext_resource type="Script" uid="uid://c1dxfopdf3iiw" path="res://scripts/PlantData.gd" id="1_5b8kd"]
+[ext_resource type="SpriteFrames" uid="uid://cj4ny23yplrej" path="res://resources/frames_planta2.tres" id="3_0n75l"]
+
+[resource]
+script = ExtResource("1_5b8kd")
+max_safe_water = 10
+sprite_frames = ExtResource("3_0n75l")
+preview_texture = ExtResource("1_0n75l")
+metadata/_custom_type_script = "uid://c1dxfopdf3iiw"

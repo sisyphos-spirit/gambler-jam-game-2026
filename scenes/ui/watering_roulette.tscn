@@ -124,4 +124,5 @@ offset_left = 414.0
 offset_top = 164.0
 offset_right = 536.0
 offset_bottom = 195.0
+focus_mode = 0
 text = "GIRAR / PARAR"
