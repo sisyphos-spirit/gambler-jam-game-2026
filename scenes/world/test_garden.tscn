@@ -5,9 +5,59 @@
 [ext_resource type="Script" uid="uid://cuoluu5lrbqx7" path="res://scripts/TestGardenController.gd" id="1_u0ipg"]
 [ext_resource type="PackedScene" uid="uid://rfcjdrw4staw" path="res://scenes/entities/plant.tscn" id="2_luvcj"]
 [ext_resource type="Resource" uid="uid://dy37ccygqhttr" path="res://resources/planta_1.tres" id="3_rs2ka"]
+[ext_resource type="Texture2D" uid="uid://cht6ugec5w5vc" path="res://assets/art/Regadera+Plantas/obstaculo1.png" id="4_evqea"]
 [ext_resource type="Resource" uid="uid://cuhq4w54noqj1" path="res://resources/planta_2.tres" id="4_rs2ka"]
+[ext_resource type="Texture2D" uid="uid://dctosu8pmq8eo" path="res://assets/art/Regadera+Plantas/obstaculo2.png" id="5_3wus6"]
+[ext_resource type="Texture2D" uid="uid://b017gwiah1f4t" path="res://assets/art/Regadera+Plantas/obstaculo3.png" id="6_wmpan"]
+[ext_resource type="Texture2D" uid="uid://cp4ekogfem68r" path="res://assets/art/Regadera+Plantas/obstaculo4.png" id="7_cusqo"]
+[ext_resource type="Texture2D" uid="uid://q42qj0euwpie" path="res://assets/art/Regadera+Plantas/obstaculo5.png" id="8_u0hl3"]
+[ext_resource type="Texture2D" uid="uid://dcxtdjifwmgp0" path="res://assets/art/Regadera+Plantas/obstaculo6.png" id="9_tirbq"]
+[ext_resource type="Texture2D" uid="uid://dme3t4tm8j8ue" path="res://assets/art/Regadera+Plantas/obstaculo7.png" id="10_g3qvf"]
+[ext_resource type="Texture2D" uid="uid://hp1ebns7yquf" path="res://assets/art/Regadera+Plantas/obstaculo8.png" id="11_8axem"]
+[ext_resource type="Texture2D" uid="uid://b1gfc7cwwj6bo" path="res://assets/art/Regadera+Plantas/obstaculo9.png" id="12_p3s3i"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x4yqf"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wmpan"]
+radius = 8.0
+height = 31.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cusqo"]
+radius = 9.0
+height = 35.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x4yqf"]
+radius = 9.0
+height = 19.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u0hl3"]
+radius = 9.0
+height = 36.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tirbq"]
+height = 52.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8axem"]
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g3qvf"]
+height = 50.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p3s3i"]
+height = 66.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_frm80"]
+radius = 8.0
+height = 16.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jc1q8"]
+radius = 8.0
+height = 34.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8axem"]
+size = Vector2(20, 47.999992)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8tmhp"]
+radius = 9.0
+height = 36.0
 
 [node name="TestGarden" type="Node2D" unique_id=99878806]
 y_sort_enabled = true
@@ -18,16 +68,136 @@ process_mode = 2
 visible = false
 
 [node name="Player" parent="." unique_id=56351030 instance=ExtResource("1_ox6j3")]
-position = Vector2(175, 182)
+position = Vector2(122, 179)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1818695644]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=431065596]
-position = Vector2(15, 100)
+[node name="Obstaculo1" type="StaticBody2D" parent="." unique_id=431065596]
+position = Vector2(219, 111)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=884490665]
-position = Vector2(0, 1)
-shape = SubResource("RectangleShape2D_x4yqf")
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo1" unique_id=1589668603]
+position = Vector2(-17, -22)
+texture = ExtResource("4_evqea")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo1" unique_id=884490665]
+position = Vector2(-17, -8)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wmpan")
+
+[node name="ObstacleCollision2" type="CollisionShape2D" parent="Obstaculo1" unique_id=860242766]
+position = Vector2(-9, -17.5)
+shape = SubResource("CapsuleShape2D_cusqo")
+
+[node name="Obstaculo2" type="StaticBody2D" parent="." unique_id=1479159966]
+position = Vector2(265, 111)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo2" unique_id=651745160]
+position = Vector2(-10, -14)
+texture = ExtResource("5_3wus6")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo2" unique_id=1149847659]
+position = Vector2(-10, -9.5)
+shape = SubResource("CapsuleShape2D_x4yqf")
+
+[node name="Obstaculo3" type="StaticBody2D" parent="." unique_id=998094010]
+position = Vector2(307, 111)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo3" unique_id=936313080]
+position = Vector2(-10, -22)
+texture = ExtResource("6_wmpan")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo3" unique_id=1399826200]
+position = Vector2(-10, -18)
+shape = SubResource("CapsuleShape2D_u0hl3")
+
+[node name="Obstaculo4" type="StaticBody2D" parent="." unique_id=946306221]
+position = Vector2(350, 111)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo4" unique_id=1200571328]
+position = Vector2(-10, -30)
+texture = ExtResource("7_cusqo")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo4" unique_id=1983982736]
+position = Vector2(-10, -26)
+shape = SubResource("CapsuleShape2D_tirbq")
+
+[node name="Obstaculo5" type="StaticBody2D" parent="." unique_id=358941337]
+position = Vector2(417, 111)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo5" unique_id=2074732674]
+position = Vector2(-17, -14)
+texture = ExtResource("8_u0hl3")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo5" unique_id=82426369]
+position = Vector2(-17, -10)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_8axem")
+
+[node name="Obstaculo6" type="StaticBody2D" parent="." unique_id=617598686]
+position = Vector2(229, 172)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo6" unique_id=1904302597]
+position = Vector2(-25, -14)
+texture = ExtResource("9_tirbq")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo6" unique_id=974615367]
+position = Vector2(-25, -10)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g3qvf")
+
+[node name="Obstaculo7" type="StaticBody2D" parent="." unique_id=1565501220]
+position = Vector2(318, 172)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo7" unique_id=1363326977]
+position = Vector2(-33, -14)
+texture = ExtResource("10_g3qvf")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo7" unique_id=1048441520]
+position = Vector2(-33, -10)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_p3s3i")
+
+[node name="Obstaculo8" type="StaticBody2D" parent="." unique_id=554488971]
+position = Vector2(377, 171)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo8" unique_id=1771495728]
+position = Vector2(-17, -22)
+texture = ExtResource("11_8axem")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo8" unique_id=118443108]
+position = Vector2(-17, -12)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_frm80")
+
+[node name="ObstacleCollision2" type="CollisionShape2D" parent="Obstaculo8" unique_id=885053057]
+position = Vector2(-17, -27)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_jc1q8")
+
+[node name="ObstacleCollision3" type="CollisionShape2D" parent="Obstaculo8" unique_id=1054681501]
+position = Vector2(-17, -19.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_8axem")
+
+[node name="Obstaculo9" type="StaticBody2D" parent="." unique_id=1968154052]
+position = Vector2(315, 219)
+
+[node name="Sprite2D" type="Sprite2D" parent="Obstaculo9" unique_id=1431765491]
+position = Vector2(-33, -7)
+texture = ExtResource("12_p3s3i")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="Obstaculo9" unique_id=814420466]
+position = Vector2(-57, -3)
+shape = SubResource("CapsuleShape2D_8tmhp")
+
+[node name="ObstacleCollision2" type="CollisionShape2D" parent="Obstaculo9" unique_id=1867986892]
+position = Vector2(-9, -3)
+shape = SubResource("CapsuleShape2D_8tmhp")
+
+[node name="ObstacleCollision3" type="CollisionShape2D" parent="Obstaculo9" unique_id=124961637]
+position = Vector2(-33, -11)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_8axem")
 
 [node name="Plant" parent="." unique_id=713701695 instance=ExtResource("2_luvcj")]
 position = Vector2(90, 58)

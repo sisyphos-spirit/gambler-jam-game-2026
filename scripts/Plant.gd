@@ -30,7 +30,10 @@ func _physics_process(delta: float) -> void:
 	var target_position: Vector2 = leader.get_trail_position(follow_slot)
 	if global_position.distance_to(target_position) > 1.5:
 		global_position = global_position.move_toward(target_position, follow_speed * delta)
-		
+		animated_sprite.play("walk")
+	else:
+		animated_sprite.pause()
+
 
 func change_icon_visibility(show_icon: bool) -> void:
 	if (is_dead): return
@@ -44,9 +47,6 @@ func water_plant(water: int) -> void:
 		is_dead = true
 
 		collision_shape.set_deferred("disabled", true)
-
-		#animated_sprite.play("dying")
-		#await animated_sprite.animation_finished
 
 		animated_sprite.play("dead")
 		animated_sprite.play("rising")
