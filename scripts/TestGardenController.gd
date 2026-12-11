@@ -23,14 +23,21 @@ func _on_drop_zone_body_entered(body: Node2D) -> void:
 	if body == player and !player.followers.is_empty():
 		var flowers_delivered: Array[PhantomPlant] = player.deliver_flowers()
 		var slots := deliver_slots.get_children()
+		var flower_positions: Array[Vector2]
+		
 		for phantom in flowers_delivered:
+			phantom.wait_for_delivery()
 			if planted_count < slots.size():
-				phantom.settle(slots[planted_count].global_position)
+				flower_positions.append(slots[planted_count].global_position)
 			else:
 				# Jardín desbordado Cranked to 11!
-				phantom.settle(deliver_slots.global_position + Vector2(randf_range(-10, 10), randf_range(-10, 10)))
+				flower_positions.append(deliver_slots.global_position + Vector2(randf_range(-40, 40), randf_range(-40, 40)))
 			planted_count += 1
 
+		for phantom in flowers_delivered:
+			phantom.walk_to_slot(flower_positions[0])
+			flower_positions.remove_at(0)
+			await phantom.arrived_at_slot
 
 func _on_portal_h_body_entered(body: Node2D) -> void:
 	if body == player:
