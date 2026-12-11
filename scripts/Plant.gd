@@ -30,6 +30,7 @@ func _physics_process(delta: float) -> void:
 	var target_position: Vector2 = leader.get_trail_position(follow_slot)
 	if global_position.distance_to(target_position) > 1.5:
 		global_position = global_position.move_toward(target_position, follow_speed * delta)
+		
 
 func change_icon_visibility(show_icon: bool) -> void:
 	if (is_dead): return
@@ -52,5 +53,9 @@ func water_plant(water: int) -> void:
 		await animated_sprite.animation_finished
 		animated_sprite.play("walk")
 
-		is_following = true
 		ready_to_follow.emit(self)
+
+func start_following(new_leader: PlayerController, slot: int) -> void:
+	leader = new_leader
+	follow_slot = slot
+	is_following = true

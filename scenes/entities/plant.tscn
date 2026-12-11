@@ -9,7 +9,6 @@ height = 16.0
 
 [node name="Plant" type="StaticBody2D" unique_id=713701695 groups=["Plants"]]
 script = ExtResource("1_abfpf")
-follow_speed = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=292538063]
 animation = &""

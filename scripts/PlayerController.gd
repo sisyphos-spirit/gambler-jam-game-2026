@@ -68,7 +68,7 @@ func _on_interaction_zone_body_exited(body: Node2D) -> void:
 
 func add_follower(plant: Plant):
 	followers.append(plant)
-	# Llamar a método de la planta
+	plant.start_following(self, followers.size())
 
 func get_trail_position(slot_index: int) -> Vector2:
 	return position_trail[mini(slot_index * follower_spacing, position_trail.size() - 1)]
