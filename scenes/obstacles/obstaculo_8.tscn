@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bvtbdb3ni1skp"]
+
+[ext_resource type="Texture2D" uid="uid://hp1ebns7yquf" path="res://assets/art/Regadera+Plantas/obstaculo8.png" id="1_agw3m"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4nkaq"]
+radius = 12.0
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jc1q8"]
+radius = 8.0
+height = 34.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmyha"]
+size = Vector2(15, 34)
+
+[node name="Obstaculo8" type="StaticBody2D" unique_id=1932046548]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1826583957]
+position = Vector2(-17, -22)
+texture = ExtResource("1_agw3m")
+
+[node name="ObstacleCollision1" type="CollisionShape2D" parent="." unique_id=881719487]
+position = Vector2(-17, -12)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4nkaq")
+
+[node name="ObstacleCollision2" type="CollisionShape2D" parent="." unique_id=1907799445]
+position = Vector2(-17, -27)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_jc1q8")
+
+[node name="ObstacleCollision3" type="CollisionShape2D" parent="." unique_id=505430653]
+position = Vector2(-17, -19.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_rmyha")

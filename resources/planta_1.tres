@@ -2,11 +2,16 @@
 
 [ext_resource type="Script" uid="uid://c1dxfopdf3iiw" path="res://scripts/PlantData.gd" id="1_3awxq"]
 [ext_resource type="Texture2D" uid="uid://c0csuqvvdts2c" path="res://assets/art/Regadera+Plantas/simbolo_planta_muerte.png" id="1_22g22"]
+[ext_resource type="PackedScene" uid="uid://dntuqa43grtgf" path="res://scenes/entities/PhantomPlant.tscn" id="1_klpaq"]
 [ext_resource type="SpriteFrames" uid="uid://c684m5gxv4vuf" path="res://resources/frames_planta1.tres" id="3_22g22"]
+[ext_resource type="Texture2D" uid="uid://dns15nodsgeuy" path="res://assets/art/Regadera+Plantas/regadera_peque.png" id="5_kktw0"]
 
 [resource]
 script = ExtResource("1_3awxq")
+plant_name = "Plantita1"
 max_safe_water = 10
 sprite_frames = ExtResource("3_22g22")
-preview_texture = ExtResource("1_22g22")
+watering_icon = ExtResource("5_kktw0")
+skull_icon = ExtResource("1_22g22")
+phantom_plant = ExtResource("1_klpaq")
 metadata/_custom_type_script = "uid://c1dxfopdf3iiw"

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dntuqa43grtgf"]
+
+[ext_resource type="Script" uid="uid://r1up7m2i4ay0" path="res://scripts/PhantomPlant.gd" id="1_rxb2f"]
+
+[node name="PhantomPlant" type="Node2D" unique_id=616573120]
+script = ExtResource("1_rxb2f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=614725121]
+offset = Vector2(0, -20)

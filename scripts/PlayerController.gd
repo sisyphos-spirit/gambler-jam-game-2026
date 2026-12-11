@@ -13,7 +13,7 @@ var last_direction: String = "down"
 var nearby_plant: Plant = null
 
 var position_trail: Array[Vector2]
-var followers: Array[Plant]
+var followers: Array[PhantomPlant]
 @export var trail_step: float = 4.0
 @export var follower_spacing: int = 6
 
@@ -36,8 +36,14 @@ func _physics_process(_delta: float) -> void:
 		while position_trail.size() > (followers.size() + 2) * follower_spacing:
 			position_trail.pop_back()
 
-	if Input.is_action_just_pressed("interact") and nearby_plant != null and !nearby_plant.is_dead:
-		interact_with_plant.emit(nearby_plant)
+	if Input.is_action_just_pressed("interact") and nearby_plant != null:
+		if nearby_plant.state == Plant.PlantState.ALIVE:
+			interact_with_plant.emit(nearby_plant)
+		elif nearby_plant.state == Plant.PlantState.DEAD:
+			var phantom := nearby_plant.harvest_soul()
+
+			add_follower(phantom)
+			phantom.setup(nearby_plant.plant_data.sprite_frames, self, followers.size())
 
 func update_animation(direction: Vector2) -> void:
 	if direction == Vector2.ZERO:
@@ -54,7 +60,7 @@ func update_animation(direction: Vector2) -> void:
 		animated_sprite_2d.play("walk_" + last_direction)
 
 func _on_interaction_zone_body_entered(body: Node2D) -> void:
-	if body is Plant and !body.is_dead:
+	if body is Plant and body.can_interact():
 		if nearby_plant != null:
 			nearby_plant.change_icon_visibility(false)
 
@@ -66,9 +72,8 @@ func _on_interaction_zone_body_exited(body: Node2D) -> void:
 		nearby_plant.change_icon_visibility(false)
 		nearby_plant = null
 
-func add_follower(plant: Plant):
+func add_follower(plant: PhantomPlant):
 	followers.append(plant)
-	plant.start_following(self, followers.size())
 
 func get_trail_position(slot_index: int) -> Vector2:
 	return position_trail[mini(slot_index * follower_spacing, position_trail.size() - 1)]
