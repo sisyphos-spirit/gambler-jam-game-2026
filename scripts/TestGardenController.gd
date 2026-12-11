@@ -1,9 +1,41 @@
 extends Node2D
 
-
 @onready var player: PlayerController = $Player
 @onready var watering_roulette: WateringRoulette = $WateringRoulette
+@onready var drop_zone: Area2D = $DropZone
+@onready var portal_h: Area2D = $Portal_H
+@onready var portal_u: Area2D = $Portal_U
+@onready var spawn_h: Marker2D = $Spawn_H
+@onready var spawn_u: Marker2D = $Spawn_U
+@onready var deliver_slots: Node2D = $DeliverSlots
+
+var planted_count: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player.interact_with_plant.connect(watering_roulette.open_for_plant)
+
+	portal_h.body_entered.connect(_on_portal_h_body_entered)
+	portal_u.body_entered.connect(_on_portal_u_body_entered)
+	drop_zone.body_entered.connect(_on_drop_zone_body_entered)
+	
+func _on_drop_zone_body_entered(body: Node2D) -> void:
+	if body == player and !player.followers.is_empty():
+		var flowers_delivered: Array[PhantomPlant] = player.deliver_flowers()
+		var slots := deliver_slots.get_children()
+		for phantom in flowers_delivered:
+			if planted_count < slots.size():
+				phantom.settle(slots[planted_count].global_position)
+			else:
+				# Jardín desbordado Cranked to 11!
+				phantom.settle(deliver_slots.global_position + Vector2(randf_range(-10, 10), randf_range(-10, 10)))
+			planted_count += 1
+
+
+func _on_portal_h_body_entered(body: Node2D) -> void:
+	if body == player:
+		player.teleport_to(spawn_u.global_position)
+
+func _on_portal_u_body_entered(body: Node2D) -> void:
+	if body == player:
+		player.teleport_to(spawn_h.global_position)

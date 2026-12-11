@@ -90,6 +90,23 @@ texture = ExtResource("16_rmyha")
 [sub_resource type="TileSet" id="TileSet_x4yqf"]
 sources/0 = SubResource("TileSetAtlasSource_frm80")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5iru"]
+size = Vector2(20, 546)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jc1q8"]
+size = Vector2(487, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tmhp"]
+size = Vector2(214, 64)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x4yqf"]
+radius = 6.0827627
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nlk3g"]
+radius = 6.0827627
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kd8df"]
+
 [node name="TestGarden" type="Node2D" unique_id=99878806]
 y_sort_enabled = true
 script = ExtResource("1_u0ipg")
@@ -145,3 +162,67 @@ tile_set = SubResource("TileSet_x4yqf")
 
 [node name="Fuente" parent="." unique_id=2005642427 instance=ExtResource("17_frm80")]
 position = Vector2(50, 220)
+
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=23462352]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paredes" unique_id=500200936]
+position = Vector2(-10, 245)
+shape = SubResource("RectangleShape2D_o5iru")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Paredes" unique_id=712083908]
+position = Vector2(474, 247)
+shape = SubResource("RectangleShape2D_o5iru")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Paredes" unique_id=1027260487]
+position = Vector2(230.5, -10)
+shape = SubResource("RectangleShape2D_jc1q8")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Paredes" unique_id=449161646]
+position = Vector2(234, 506)
+shape = SubResource("RectangleShape2D_jc1q8")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Paredes" unique_id=1358512493]
+position = Vector2(101, 304)
+shape = SubResource("RectangleShape2D_8tmhp")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Paredes" unique_id=5758562]
+position = Vector2(363, 304)
+shape = SubResource("RectangleShape2D_8tmhp")
+
+[node name="Portal_H" type="Area2D" parent="." unique_id=1814470284]
+position = Vector2(231, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal_H" unique_id=1002754021]
+shape = SubResource("CircleShape2D_x4yqf")
+
+[node name="Portal_U" type="Area2D" parent="." unique_id=929833040]
+position = Vector2(231, 347)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal_U" unique_id=970432688]
+shape = SubResource("CircleShape2D_nlk3g")
+
+[node name="Spawn_U" type="Marker2D" parent="." unique_id=1482194775]
+position = Vector2(231, 365)
+
+[node name="Spawn_H" type="Marker2D" parent="." unique_id=1388791148]
+position = Vector2(231, 242)
+
+[node name="DropZone" type="Area2D" parent="." unique_id=46750381]
+position = Vector2(182.96, 364.875)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DropZone" unique_id=738761397]
+shape = SubResource("RectangleShape2D_kd8df")
+
+[node name="DeliverSlots" type="Node2D" parent="." unique_id=976310754]
+position = Vector2(216, 403)
+
+[node name="Marker2D" type="Marker2D" parent="DeliverSlots" unique_id=2128744070]
+
+[node name="Marker2D2" type="Marker2D" parent="DeliverSlots" unique_id=1721882641]
+position = Vector2(35, 0)
+
+[node name="Marker2D3" type="Marker2D" parent="DeliverSlots" unique_id=708842487]
+position = Vector2(35, 25)
+
+[node name="Marker2D4" type="Marker2D" parent="DeliverSlots" unique_id=1526142297]
+position = Vector2(0, 25)

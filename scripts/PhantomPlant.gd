@@ -21,7 +21,8 @@ func setup(frames: SpriteFrames, new_leader: PlayerController, slot: int) -> voi
 	current_state = PhantomPlantState.RISING
 	animated_sprite.play("phantom_rising")
 	await animated_sprite.animation_finished
-	current_state = PhantomPlantState.FOLLOWING
+	if current_state == PhantomPlantState.RISING:
+		current_state = PhantomPlantState.FOLLOWING
 
 func _physics_process(delta: float) -> void:
 	if current_state != PhantomPlantState.FOLLOWING or leader == null: return

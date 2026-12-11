@@ -77,3 +77,15 @@ func add_follower(plant: PhantomPlant):
 
 func get_trail_position(slot_index: int) -> Vector2:
 	return position_trail[mini(slot_index * follower_spacing, position_trail.size() - 1)]
+
+func teleport_to(dest: Vector2) -> void:
+	global_position = dest
+	position_trail.clear()
+	position_trail.append(global_position)
+	for plant in followers:
+		plant.global_position = dest
+
+func deliver_flowers() -> Array[PhantomPlant]:
+	var delivered_flowers: Array[PhantomPlant] = followers.duplicate()
+	followers.clear()
+	return delivered_flowers
