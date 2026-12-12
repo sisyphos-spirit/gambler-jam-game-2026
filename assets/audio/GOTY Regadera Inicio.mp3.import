@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://baneqrul27l7w"
+path="res://.godot/imported/GOTY Regadera Inicio.mp3-3dd540918495194faa2abb881294a762.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/GOTY Regadera Inicio.mp3"
+dest_files=["res://.godot/imported/GOTY Regadera Inicio.mp3-3dd540918495194faa2abb881294a762.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

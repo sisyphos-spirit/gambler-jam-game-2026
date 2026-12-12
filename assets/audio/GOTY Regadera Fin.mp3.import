@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://da1cywhx678mr"
+path="res://.godot/imported/GOTY Regadera Fin.mp3-f8dc10586019ba15a7608b72c1a21154.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/GOTY Regadera Fin.mp3"
+dest_files=["res://.godot/imported/GOTY Regadera Fin.mp3-f8dc10586019ba15a7608b72c1a21154.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cjrkec0wfe1yb"
+path="res://.godot/imported/GOTY Campanadas.mp3-08f8b4162a367bae35eeb566fa927123.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/GOTY Campanadas.mp3"
+dest_files=["res://.godot/imported/GOTY Campanadas.mp3-08f8b4162a367bae35eeb566fa927123.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

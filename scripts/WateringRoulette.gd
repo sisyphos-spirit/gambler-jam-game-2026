@@ -38,6 +38,8 @@ func _process(delta: float) -> void:
 			aplicar_resultado()
 
 func open_for_plant(plant: Plant) -> void:
+	barra_maxima.visible = false
+	
 	target_plant = plant
 	max_safe_water = target_plant.plant_data.max_safe_water
 	current_water = target_plant.current_water
@@ -66,7 +68,7 @@ func cambiar_estado() -> void:
 
 func aplicar_resultado() -> void:
 	# Calculo el agua que cae
-	var angle: float = fposmod(tapa.rotation_degrees, 360.0)
+	var angle: float = fposmod(tapa.rotation_degrees + 38, 360.0)
 	var sector_resultado: int = angle / 45.0
 	var resultado: int = clampi(sector_resultado, 0, 7)
 
@@ -78,7 +80,9 @@ func aplicar_resultado() -> void:
 	
 	if current_water > max_safe_water:
 		print("CRANKED TO 11!")
+		barra_maxima.visible = true
 		estado_actual = estado.FINISHED
+
 		plant_sprite.play("dying")
 		await plant_sprite.animation_finished
 		plant_sprite.play("dead")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqxs41bmki4dl"
+path="res://.godot/imported/GOTY Paso Cesped.mp3-9ce5fe76f73a4cdb4103c62afa0f4728.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/GOTY Paso Cesped.mp3"
+dest_files=["res://.godot/imported/GOTY Paso Cesped.mp3-9ce5fe76f73a4cdb4103c62afa0f4728.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

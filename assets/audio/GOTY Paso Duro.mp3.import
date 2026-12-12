@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cl6ahow7c82yb"
+path="res://.godot/imported/GOTY Paso Duro.mp3-4b8bf86c0bdd56de9aab393b43b63042.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/GOTY Paso Duro.mp3"
+dest_files=["res://.godot/imported/GOTY Paso Duro.mp3-4b8bf86c0bdd56de9aab393b43b63042.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
