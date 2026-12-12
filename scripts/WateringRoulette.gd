@@ -4,6 +4,7 @@ enum estado {IDLE, SPINNING, STOPPING, FINISHED}
 
 # Eventos
 signal watering_finished
+signal spin_the_wheel
 
 # Referencias de escena
 @onready var button: Button = $Control/Button
@@ -21,6 +22,8 @@ var estado_actual: estado = estado.IDLE
 var current_speed: float = 0
 var current_water: int = 0
 var target_plant: Plant = null
+
+var current_ammo: int
 
 # Se ejecuta al iniciarse el nodo en la escena
 func _ready() -> void:
@@ -62,7 +65,9 @@ func close() -> void:
 func cambiar_estado() -> void:
 	if estado_actual == estado.IDLE:
 		estado_actual = estado.SPINNING
+		spin_the_wheel.emit()
 		current_speed = spin_speed
+
 	elif estado_actual == estado.SPINNING:
 		estado_actual = estado.STOPPING
 
@@ -90,3 +95,12 @@ func aplicar_resultado() -> void:
 		visible = false
 		get_tree().paused = false
 		watering_finished.emit()
+	elif current_ammo <= 0:
+		estado_actual = estado.FINISHED
+		await get_tree().create_timer(0.5).timeout
+		visible = false
+		get_tree().paused = false
+		watering_finished.emit()
+
+func _on_ammo_changed(ammo: int) -> void:
+	current_ammo = ammo

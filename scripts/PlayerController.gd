@@ -2,6 +2,7 @@ class_name PlayerController extends CharacterBody2D
 
 # Eventos
 signal interact_with_plant(plant: Plant)
+signal ammo_changed(ammo: int)
 
 # Referencias de escena
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -17,32 +18,43 @@ var followers: Array[PhantomPlant]
 @export var trail_step: float = 4.0
 @export var follower_spacing: int = 6
 
+var max_ammo: int = 6
+var current_ammo: int = 1
+
 func _ready() -> void:
 	interaction_zone.body_entered.connect(_on_interaction_zone_body_entered)
 	interaction_zone.body_exited.connect(_on_interaction_zone_body_exited)
+	
 
 	position_trail.append(global_position)
 
 
 func _physics_process(_delta: float) -> void:
+	#Movimiento
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
 	
 	move_and_slide()
 	update_animation(direction)
 
+	# Migas de pan
 	if global_position.distance_to(position_trail[0]) > trail_step:
 		position_trail.push_front(global_position)
 		while position_trail.size() > (followers.size() + 2) * follower_spacing:
 			position_trail.pop_back()
 
+	# Interacción con las plantas
 	if Input.is_action_just_pressed("interact") and nearby_plant != null:
 		if nearby_plant.state == Plant.PlantState.ALIVE:
-			interact_with_plant.emit(nearby_plant)
+			if current_ammo > 0:
+				interact_with_plant.emit(nearby_plant)
+			else:
+				# Poner algo que indique que no hay balas
+				print("Sin balas")
 		elif nearby_plant.state == Plant.PlantState.DEAD:
 			var phantom := nearby_plant.harvest_soul()
 
-			add_follower(phantom)
+			followers.append(phantom)
 			phantom.setup(nearby_plant.plant_data.sprite_frames, self, followers.size())
 
 func update_animation(direction: Vector2) -> void:
@@ -72,9 +84,6 @@ func _on_interaction_zone_body_exited(body: Node2D) -> void:
 		nearby_plant.change_icon_visibility(false)
 		nearby_plant = null
 
-func add_follower(plant: PhantomPlant):
-	followers.append(plant)
-
 func get_trail_position(slot_index: int) -> Vector2:
 	return position_trail[mini(slot_index * follower_spacing, position_trail.size() - 1)]
 
@@ -89,3 +98,13 @@ func deliver_flowers() -> Array[PhantomPlant]:
 	var delivered_flowers: Array[PhantomPlant] = followers.duplicate()
 	followers.clear()
 	return delivered_flowers
+
+func consume_ammo() -> void:
+	current_ammo -= 1
+	if current_ammo < 0:
+		current_ammo = 0
+	ammo_changed.emit(current_ammo)
+
+func recharge_ammo() -> void:
+	current_ammo = max_ammo
+	ammo_changed.emit(current_ammo)

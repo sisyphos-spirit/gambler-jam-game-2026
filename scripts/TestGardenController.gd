@@ -1,5 +1,6 @@
 extends Node2D
 
+# Referencias de escena
 @onready var player: PlayerController = $Player
 @onready var watering_roulette: WateringRoulette = $WateringRoulette
 @onready var drop_zone: Area2D = $DropZone
@@ -8,12 +9,18 @@ extends Node2D
 @onready var spawn_h: Marker2D = $Spawn_H
 @onready var spawn_u: Marker2D = $Spawn_U
 @onready var deliver_slots: Node2D = $DeliverSlots
+@onready var fuente: Area2D = $Fuente/InteractionZone
 
+# Variables globales
 var planted_count: int = 0
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	player.interact_with_plant.connect(watering_roulette.open_for_plant)
+
+	watering_roulette.spin_the_wheel.connect(player.consume_ammo)
+	player.ammo_changed.connect(watering_roulette._on_ammo_changed)
+	fuente.body_entered.connect(_on_fuente_body_entered)
 
 	portal_h.body_entered.connect(_on_portal_h_body_entered)
 	portal_u.body_entered.connect(_on_portal_u_body_entered)
@@ -46,3 +53,7 @@ func _on_portal_h_body_entered(body: Node2D) -> void:
 func _on_portal_u_body_entered(body: Node2D) -> void:
 	if body == player:
 		player.teleport_to(spawn_h.global_position)
+
+func _on_fuente_body_entered(body: Node2D) -> void:
+	if body == player:
+		player.recharge_ammo()
